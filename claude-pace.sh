@@ -3,6 +3,12 @@
 # Line1: model (ctx) effort | project (branch) Nf +A -D
 # Line2: bar PCT% CL | 5h used% [⇡⇣pace] countdown  7d used% [⇡⇣pace] countdown
 
+# On Windows, Claude Code (Node.js) spawns bash with an empty PATH, so standard
+# Git Bash utilities (cat, stat, mktemp, …) are not found. Prepend the standard
+# bin dirs unconditionally — on Linux/macOS they are already present, so this is
+# a no-op there; on Windows it makes the script functional as a subprocess.
+export PATH="/usr/bin:/bin:${PATH}"
+
 # Disable glob expansion so unquoted vars with wildcards (e.g. DIR paths)
 # are never accidentally expanded into filename lists.
 set -f
